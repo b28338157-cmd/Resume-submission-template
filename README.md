@@ -61,7 +61,10 @@ flowchart LR
   - **macOS**：保持普通桌面窗口铺满，**不要点左上角绿灯进入全屏独立桌面（Space）**；
   - 挂代理请切到 **规则分流模式（Rule）**，确保 BOSS/智联走本地宽带直连。
 
-### 第 4 步：一键唤醒 AI（先测浏览器 → 再做专属适配）
+### 第 4 步：一键体检 + 唤醒 AI（先测浏览器 → 再做专属适配）
+> **不懂 Mac/Win 底层设置？完全没关系！** 仓库内置了跨平台一键体检脚本 `setup_doctor.py`：
+> * 你可以直接让 AI 跑，或在终端/PowerShell 里运行 `python3 delivery-method/scripts/setup_doctor.py`（macOS 加 `--open-mac-settings` 可直接把需要勾选的系统权限窗口弹到屏幕上！）。
+
 在普通权限浏览器里手动扫码登录 **BOSS 直聘 / 智联招聘**，用 **WorkBuddy / Antigravity** 打开本仓库目录，直接发送下面这句启动口令：
 
 > **“请先阅读 AGENTS.md，按 Phase 0 测试我本机的 `jobctl.py` 与浏览器操控（0-CDP）可用性；验证通过后，启动 Phase 1 对话式个人适配，帮我定制专属的简历优化、投递档案、开场白与面试备战方案。”**

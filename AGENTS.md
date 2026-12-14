@@ -6,8 +6,11 @@
 
 ## Phase 0：强制前置自检（首次接手必做，未通过严禁进入投递）
 
-无论用户发什么投递指令，只要是**新设备/新会话首次接手本仓库**，必须先按顺序完成以下 3 项只读体检（**绝不点击任何投递/发送按钮**）：
+无论用户发什么投递指令，只要是**新设备/新会话首次接手本仓库**，必须先按顺序完成以下 4 项只读体检（**绝不点击任何投递/发送按钮**）：
 
+0. **一键跨平台环境体检（自动识别 macOS / Windows）**：运行 `python3 delivery-method/scripts/setup_doctor.py --json`（Windows 用 `python`），自动核查 `cua-driver` 绝对路径、`~/.workbuddy/mcp.json` 挂载状态、Edge/Chrome 安装情况与 Windows UIPI 提权风险。
+   - **macOS 傻瓜式自动弹窗引导**：若检测到为 macOS 且 `cua-driver` 权限未就绪，直接运行 `python3 delivery-method/scripts/setup_doctor.py --open-mac-settings` 替用户弹出系统「辅助功能」与「录屏与系统录音」设置窗口，并用大白话提示用户：① 同时勾选 `CuaDriver` 和 `WorkBuddy`；② 按 **`Cmd + Q` 完全退出重启 WorkBuddy**（点红叉不算退出！）；③ 浏览器保持普通桌面窗口铺满，**不要点左上角绿色全屏按钮**。
+   - **Windows 自动纠偏**：若 `uipi_warnings` 提示浏览器处于管理员权限，立即引导用户退出旧浏览器或由你调用 `cua-driver:launch_app` 拉起普通权限 Edge/Chrome。
 1. **硬闸门引擎自检**：运行 `python3 delivery-method/scripts/test_jobctl.py`（Windows 用 `python`），确认确定性校验引擎 `jobctl.py` 全部单元测试 PASS。
 2. **0-CDP 驱动自检**：调用 `cua-driver:health_report`，确认：
    - Windows：`ax_capability=pass`、`screen_capture_capability=pass`；
