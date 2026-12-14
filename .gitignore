@@ -1,0 +1,42 @@
+# =========================================================
+# 隐私安全铁律：公开仓库 / Fork 模式下严禁个人简历与记录入库！
+# =========================================================
+# 默认忽略 candidates/ 下所有个人真实目录（仅保留 README 与 _template）
+# 若你通过 "Use this template" 建立了【Private 私有仓库】并希望云端同步个人档案，
+# 可自行删除下面 3 行规则。
+candidates/*
+!candidates/README.md
+!candidates/_template/
+!candidates/_template/**
+
+# 常见个人简历与导出文件（防误推公网）
+*.pdf
+*.doc
+*.docx
+
+# Local secrets / env / cookies
+.env
+.env.local
+*.key
+cookies*.json
+
+# Python cache & local runtime state
+__pycache__/
+*.pyc
+.jobctl_state.json
+circuit_breaker.json
+
+# OS & Editor & Temp
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.vscode/
+.idea/
+tmp/
+temp/
+*.tmp
+*.log
+screenshots/
+*.png
+!assets/*.png
